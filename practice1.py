@@ -59,16 +59,42 @@ def myfunction(nam):
 
 print(myfunction("John"))
 
-@changecaselo
-def lowfunc(name,age):
-   return (f"I {name} is {age} years")
-print(lowfunc("John","10"))
+# @changecaselo
+# def lowfunc(name,age):
+#    return (f"I {name} is {age} years")
+# print(lowfunc("John","10"))
 
 
 # generators iterators 
 for i in range(10):
    print (i)
 print(type(range))
+
+numbers = [10, 20, 30]
+
+for num in numbers:
+    print(num)
+numbers = [10, 20, 30]
+iterator = iter(numbers)
+
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
+
 # context manager 
 with open("example.txt", "w") as file:
     file.write("Hello, world!")
+file = open("example.txt")
+
+file.__enter__()
+
+try:
+    print(file.read())
+
+except Exception as e:
+    file.__exit__(type(e), e, e.__traceback__)
+
+else:
+    file.__exit__(None, None, None)

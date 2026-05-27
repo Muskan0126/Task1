@@ -1,19 +1,47 @@
-def changecaseup(up):
-  def upp(x):
-    return up(x).upper()
-  return upp
-def changecaselo(lo):
-  def loo(x):
-    return lo(x) + 'abc'
-  return loo
+# args kwargs
+def add_numbers(*args):
+    total = sum(args)
+    return total
 
-@changecaseup
-@changecaselo # works bottom to up
-def myfunction(nam):
-  return "Hello " + nam
+print(add_numbers(10, 20, 30))
 
-print(myfunction("John"))
+def student_info(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key} : {value}")
 
+student_info(name="Muskan", age=22, city="Bhopal")
 
+list, dict 
+students = [
+    {"name": "Muskan", "marks": 90},
+    {"name": "Rahul", "marks": 75},
+    {"name": "Aman", "marks": 82}
+]
 
-print(type(range))
+# List comprehension
+top_students = [s["name"] for s in students if s["marks"] > 80]
+
+print(top_students)
+  
+# file handeling 
+with open("data.txt", "w") as file:
+    file.write("Hello Muskan\n")
+    file.write("Python Learning")
+
+with open("data.txt", "r") as file:
+    content = file.read()
+
+print(content)
+
+with open("data.txt", "a") as file:
+    file.write("\nDjango Developer")
+
+with open("data.txt", "a+") as file:
+    file.write("\nAppended Text")
+
+    file.seek(0)
+
+    print(file.read())
+
+# some other file handlling operations 'r+', 'w+', 'a+'
+
